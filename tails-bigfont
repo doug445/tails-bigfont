@@ -47,7 +47,7 @@ set -euo pipefail
 # SOFTWARE.
 #
 
-VERSION=2.0.0
+VERSION=2.1.0
 FALLBACK_GFXMODE='640x480,800x600,1024x768,auto'   # used only if the font won't load
 FONT_GFXMODE='1024x768,auto'                       # with the big font, native is fine too
 FONT_REL='EFI/debian/grub/fonts/tailsbig.pf2'

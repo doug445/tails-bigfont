@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.1.0] - 2026-12-25
 
 ### Added
 - A man page, `man tails-bigfont`, also under the names `tailsfont` and
@@ -76,6 +76,7 @@ All notable changes to this project are documented here. The format follows
 - Self-contained `install.sh`: command + `tailsfont` function + `tailsbig` alias
   for bash, zsh and fish (`--root` also wires root's shells).
 
+[2.1.0]: https://github.com/doug445/tails-bigfont/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/doug445/tails-bigfont/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/doug445/tails-bigfont/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/doug445/tails-bigfont/releases/tag/v1.0.0
