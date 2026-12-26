@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- A man page, `man tails-bigfont`, also under the names `tailsfont` and
+  `tailsbig`. `install.sh` carries it and installs it next to the command.
+- `tests/check.sh`: the copies in `install.sh` are identical to the files, the
+  man page has every option, and the installer works without root.
+
 ## [2.0.0] - 2026-10-29
 
 ### Fixed

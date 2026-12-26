@@ -560,6 +560,104 @@ for a in tailsfont tailsbig; do
   echo "Linking   $a -> $CMD"
 done
 
+# The man page. The command works without it, so a failure here is only reported.
+MAN_DIR="${BIN_DIR%/bin}/share/man/man1"
+tmpman=$(mktemp)
+cat > "$tmpman" <<'TAILS_BIGFONT_MAN_EOF'
+.\" tails-bigfont - https://github.com/doug445/tails-bigfont
+.\" Copyright (c) 2026 William MacKinnon <spilled-bowline0j@icloud.com>
+.\" SPDX-License-Identifier: MIT
+.TH TAILS\-BIGFONT 1 2026-12-25 "tails-bigfont" "tails-bigfont Manual"
+.SH NAME
+tails\-bigfont, tailsfont, tailsbig \- make the boot menu of a Tails USB stick readable
+.SH SYNOPSIS
+\fBtails\-bigfont\fR [\fB\-d\fR \fIDEVICE\fR] [\fB\-t\fR \fISECONDS\fR] [\fB\-s\fR \fIPIXELS\fR] [\fB\-\-no\-unmount\fR]
+.br
+\fBtails\-bigfont \-\-revert\fR [\fB\-d\fR \fIDEVICE\fR] [\fB\-\-no\-unmount\fR]
+.SH DESCRIPTION
+On a screen with many pixels, the text of the Tails boot menu is tiny.
+\fBtails\-bigfont\fR puts a large font on the stick and has GRUB use it. It also gives
+you more time to choose: 15 seconds.
+.PP
+Plug in the Tails stick and run it. It finds the stick by itself, mounts it, makes
+the change, and unmounts it again. A stick that was mounted already stays mounted. It
+uses \fBudisksctl\fR(1), or \fBsudo\fR(8) if that is not installed. You can run it
+again at any time.
+.PP
+\fBRun it again after every Tails upgrade\fR, because an upgrade puts the small menu
+back.
+.PP
+Only the Tails system partition is changed. Your Persistent Storage is never
+touched.
+.PP
+\fBtailsfont\fR and \fBtailsbig\fR are other names for the same command.
+.SH OPTIONS
+.TP
+\fB\-d\fR, \fB\-\-device\fR \fIDEVICE\fR
+Use this partition, such as \fI/dev/sdb1\fR. Default: the first FAT partition with the
+label \fBTails\fR. Needed only if more than one stick is plugged in.
+.TP
+\fB\-t\fR, \fB\-\-timeout\fR \fISECONDS\fR
+How long the menu waits before it starts Tails. Default: 15.
+.TP
+\fB\-s\fR, \fB\-\-size\fR \fIPIXELS\fR
+The height of the font. Default: 32. Any other size is made on the spot, which needs
+\fBgrub\-mkfont\fR(1), \fBfc\-match\fR(1) and the font DejaVu Sans Mono Bold. Try 48 on
+a 4K screen.
+.TP
+\fB\-\-revert\fR
+Take the font and all changes to the menu off the stick, and put the original
+waiting time back.
+.TP
+\fB\-\-no\-unmount\fR
+Leave the stick mounted.
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print a help text.
+.TP
+\fB\-V\fR, \fB\-\-version\fR
+Print the version.
+.SH SECURE BOOT
+With Secure Boot on, GRUB refuses to load the font. The menu then uses the lowest
+resolution that the computer offers, which makes the text larger on many of them.
+If the computer offers only one, the text stays small unless you turn Secure Boot
+off.
+.SH EXIT STATUS
+.TP
+0
+The stick was changed, or was already as it should be.
+.TP
+1
+An error: no Tails stick was found, it is mounted read-only, or an option is wrong.
+.SH FILES
+On the stick:
+.TP
+\fI/EFI/debian/grub.cfg\fR
+The menu. The change is between the lines \fB# >>> tails\-bigfont >>>\fR and
+\fB# <<< tails\-bigfont <<<\fR.
+.TP
+\fI/EFI/debian/grub.cfg.bak\fR
+The menu as Tails made it. It stays on the stick after \fB\-\-revert\fR.
+.TP
+\fI/EFI/debian/grub/fonts/tailsbig.pf2\fR
+The font.
+.SH REPORTING BUGS
+https://github.com/doug445/tails\-bigfont/issues
+.SH SEE ALSO
+\fBgrub\-mkfont\fR(1), \fBlsblk\fR(8), \fBudisksctl\fR(1)
+.PP
+https://tails.net
+TAILS_BIGFONT_MAN_EOF
+if $SUDO mkdir -p "$MAN_DIR" && $SUDO cp "$tmpman" "$MAN_DIR/$CMD.1" \
+   && $SUDO chmod 0644 "$MAN_DIR/$CMD.1" \
+   && $SUDO ln -sfn "$CMD.1" "$MAN_DIR/tailsfont.1" \
+   && $SUDO ln -sfn "$CMD.1" "$MAN_DIR/tailsbig.1"; then
+  echo "Man page  $MAN_DIR/$CMD.1"
+else
+  echo "NOTE: the man page was not installed in $MAN_DIR" >&2
+fi
+rm -f "$tmpman"
+
 # ---- 3. remove the shell wiring older versions added ----
 # v1 put a tailsfont function + tailsbig alias in rc files, which silently broke
 # whenever something rewrote those files. The symlinks above replace it.
@@ -617,6 +715,7 @@ cat <<EOF
 Installed.
   command : $BIN
   also as : tailsfont, tailsbig (symlinks; work in any shell, no reload needed)
+  manual  : man tails-bigfont
 Plug in the Tails stick and run:  tailsbig
 It auto-detects the vfat 'Tails' partition; override with: tailsbig -d /dev/sdX1
 EOF

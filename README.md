@@ -88,6 +88,7 @@ It installs `tails-bigfont` to `/usr/local/bin` (or `~/.local/bin` if it can't),
 plus `tailsfont` and `tailsbig` as **symlinks** to it in the same directory. They
 are real commands, so they work in bash, zsh, fish, plain `sh` and under `sudo`
 straight away, with no shell reload and no rc files to edit or keep intact.
+It also installs a man page: `man tails-bigfont`.
 
 Older versions put a `tailsfont` function and `tailsbig` alias in `~/.bashrc`,
 `~/.zshrc` and fish's function directory instead. Those vanished whenever
@@ -151,14 +152,16 @@ Tails version.
 ## Files
 
 - `tails-bigfont`: the standalone tool (the font is embedded at the end of it).
-- `install.sh`: self-contained installer (embeds an identical copy of the tool).
+- `tails-bigfont.1`: the man page.
+- `install.sh`: self-contained installer (embeds identical copies of the tool and the man page).
+- `tests/check.sh`: checks that the copies are identical, that the man page has every option, and that the installer works.
 - `CHANGELOG.md`: release history.
 - `LICENSE`: MIT License (scripts).
 - `LICENSE-font-DejaVu`: Bitstream Vera / DejaVu licence (bundled font).
 - `screenshots/`: the before/after images above.
 
-`install.sh` is the canonical portable artifact; the embedded copy is kept
-byte-identical to `tails-bigfont` at build time.
+`install.sh` is the canonical portable artifact; the embedded copies are kept
+byte-identical to `tails-bigfont` and `tails-bigfont.1`.
 
 ## License
 
