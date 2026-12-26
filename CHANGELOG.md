@@ -12,6 +12,10 @@ All notable changes to this project are documented here. The format follows
 - `tests/check.sh`: the copies in `install.sh` are identical to the files, the
   man page has every option, and the installer works without root.
 
+### Fixed
+- `-d`, `-t` and `-s` without a value ended the tool without a message. It now
+  says what is missing.
+
 ## [2.0.0] - 2026-10-29
 
 ### Fixed

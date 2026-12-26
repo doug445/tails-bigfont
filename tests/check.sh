@@ -30,6 +30,11 @@ in_page=$(sed 's/\\f[BIR]//g; s/\\-/-/g' tails-bigfont.1 | sed -n '/^\.SH OPTION
 if [ -n "$in_code" ] && [ "$in_code" = "$in_page" ]; then pass "the page has the options of the tool ($(echo "$in_code" | wc -l))"
 else bad "options differ (< tool, > page):"; diff <(echo "$in_code") <(echo "$in_page"); fi
 
+for o in -d --timeout -s; do
+  out=$(./tails-bigfont $o 2>&1); rc=$?
+  if [ "$rc" = 1 ] && [ "$out" = "tails-bigfont: $o needs a value (try --help)" ]; then pass "$o without a value is explained"; else bad "$o without a value: exit $rc: $out"; fi
+done
+
 # Without root and without sudo it installs into the home directory. So that it
 # does so here too, it gets a PATH that has no sudo.
 mkdir "$T/tools" "$T/home"

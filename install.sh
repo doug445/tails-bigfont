@@ -138,6 +138,8 @@ emit_font() { sed '1,/^__TAILSBIG_FONT__$/d' "$0" | base64 -d | gunzip; }
 
 # ---- args ----
 while [ $# -gt 0 ]; do
+  # Without this, `shift 2` ended the script under set -e, with no message.
+  case "$1" in -d|--device|-t|--timeout|-s|--size) [ $# -ge 2 ] || die "$1 needs a value (try --help)" ;; esac
   case "$1" in
     -d|--device)  DEVICE="${2:-}"; shift 2 ;;
     -t|--timeout) TIMEOUT="${2:-}"; shift 2 ;;
